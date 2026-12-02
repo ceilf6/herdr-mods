@@ -52,7 +52,7 @@ buttons):
 
 ## Built from
 
-- `mods/tabs-quick-close/main.js`, a copy of Herdr 0.1.11's shipped
+- `mods/tabs-quick-close/main.js`, a copy of Herdr 0.1.18's shipped
   `mods/tabs/main.js` (recorded in `mod.json` as `cloned_from`), with the
   active tab's x calling `run("tab.close", { id: c.id, confirmed: true })`
   instead of `run("tab.close", { id: c.id })`.
@@ -89,7 +89,7 @@ buttons):
   binding with arguments does it: `"cmd-w": {"command": "tab.close", "args":
   {"confirmed": true}}`. Editing keys.json makes the whole file the
   person's: later Herdr versions won't add new default shortcuts to it.
-- A copy of a shipped mod goes stale: this one is 0.1.11's tabs. To refresh,
+- A copy of a shipped mod goes stale: this one is 0.1.18's tabs. To refresh,
   re-clone the current shipped `tabs` and re-apply the one argument.
 - It runs no programs and reaches no network; it reads nothing outside its
   folder besides the shipped icons above.

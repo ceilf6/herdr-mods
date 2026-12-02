@@ -18,26 +18,30 @@ them.
 already has the double-click rename, so a layout uses one or the other. Mine
 uses `spaces-unread`.
 
-The files under `mods/` are the same files as in those repos: they are copies,
-not submodules, so a change to a mod has to be made in both places until the
-individual repos are retired.
+The files under `mods/` are copies, not submodules: the same mods also live in
+their own repos. This set is refreshed against Herdr 0.1.18; each individual
+repo is refreshed separately, so a change to a mod has to be made in both
+places until they are retired.
 
 ## Install
 
 ```sh
+# open Herdr once first: it makes ~/.config/herdr-app and the herdr-app command
 git clone https://github.com/ceilf6/herdr-mods
 cp -R herdr-mods/mods/spaces-unread herdr-mods/mods/spaces-unread-menu \
       herdr-mods/mods/spaces-rename herdr-mods/mods/tabs-quick-close \
       ~/.config/herdr-app/mods/
 herdr-app do layout.clone '{"name":"main","as":"my-main"}'
 cp herdr-mods/layouts/my-main.json ~/.config/herdr-app/layouts/my-main.json
+# on a Herdr newer than 0.1.18, repoint the clone's spaces and tabs blocks instead
 ```
 
 The window follows within a second; `ctrl-shift-l` switches layouts if you want
 Herdr's own back. To use only part of it, point your own layout's `spaces` and
 `tabs` blocks at the mod ids you installed instead of copying `my-main.json` —
-`my-main.json` is a clone of Herdr 0.1.11's `main`, so a newer Herdr may have
-changed the layout around it.
+`my-main.json` is a clone of Herdr 0.1.18's `main`, so when Herdr updates,
+clone `main` again and repoint the two blocks at these mods rather than keeping
+an old copy of the whole layout.
 
 `herdr-app check ~/.config/herdr-app/mods/<mod>` should pass for each mod.
 
@@ -48,13 +52,13 @@ mod (`mod.json` records `cloned_from`) with a small change, so it goes stale
 when Herdr's own copy moves on; the way to refresh is to re-clone the shipped
 mod and re-apply the change listed in its recipe.
 
-- [`docs/spaces-rename.md`](docs/spaces-rename.md) — Herdr 0.1.11's `spaces`,
+- [`docs/spaces-rename.md`](docs/spaces-rename.md) — Herdr 0.1.18's `spaces`,
   plus one line in `row()` that opens `space.rename` on a double-click.
-- [`docs/spaces-unread.md`](docs/spaces-unread.md) — Herdr 0.1.11's `spaces`
-  plus a dot drawn from shared storage `space.marks`, and 0.1.14's `menu` plus
+- [`docs/spaces-unread.md`](docs/spaces-unread.md) — Herdr 0.1.18's `spaces`
+  plus a dot drawn from shared storage `space.marks`, and 0.1.18's `menu` plus
   one item that toggles that mark. Marks survive restarts and clear when you
   switch to the space.
-- [`docs/tabs-quick-close.md`](docs/tabs-quick-close.md) — Herdr 0.1.11's
+- [`docs/tabs-quick-close.md`](docs/tabs-quick-close.md) — Herdr 0.1.18's
   `tabs`, with the active tab's x passing `confirmed: true`. Mind that this is
   a safety net removed on purpose: one click ends every terminal in that space,
   agents included.

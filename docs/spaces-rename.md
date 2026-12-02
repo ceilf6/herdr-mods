@@ -21,8 +21,9 @@ Left to right, top to bottom, inside the sidebar block it replaces:
   get `hover` on hover.
 - In a row: an 18px rounded square avatar in the space's stored color (one of
   six strong hues, `#22a99a #e3814f #5b8def #8b7cf6 #3fae6a #d9649a`) holding
-  the first letter of the name in bold white 10.5px; the name in `foreground`,
-  13px, truncated at 150px; then right-aligned in 11.5px dim text only what is
+  the name's first letter, or its emoji, in bold white 10.5px; the name in
+  `foreground`, 13px, truncated when the sidebar has no room for it; then
+  right-aligned in 11.5px dim text only what is
   unusual about its git: repo name when it differs from the space name, branch
   when it is not master/main and not the space name, `↑n` in green, `↓n` in
   red.
@@ -60,7 +61,7 @@ Left to right, top to bottom, inside the sidebar block it replaces:
 
 ## Built from
 
-- `mods/spaces-rename/main.js`, a copy of Herdr 0.1.11's shipped
+- `mods/spaces-rename/main.js`, a copy of Herdr 0.1.18's shipped
   `mods/spaces/main.js` (recorded in `mod.json` as `cloned_from`), plus one
   line in `row()`'s left `on_mouse_down`:
   `if (e.click_count === 2) run("space.rename", { id: w.id });`
@@ -90,10 +91,11 @@ Left to right, top to bottom, inside the sidebar block it replaces:
 - Double-click and drag share `on_mouse_down`. Don't move the rename into
   `on_click`: the row has no `on_click`, and adding one would fight the
   mouse-up logic that decides between select and move.
-- A copy of a shipped mod goes stale: this one is 0.1.11's spaces. Later
-  Herdr versions add to the shipped mod (0.1.13 added reconnecting a machine
-  whose core was rebuilt and a different rail layout). To refresh, re-clone
-  the current shipped `spaces` and re-apply the one line.
+- A copy of a shipped mod goes stale: this one is 0.1.18's spaces. Newer
+  Herdr versions keep adding to the shipped mod (0.1.13 added reconnecting a
+  machine whose core was rebuilt and a different rail layout, 0.1.18 changed
+  how the name and its git tail share the row). To refresh, re-clone the
+  current shipped `spaces` and re-apply the one line.
 - `runs programs` and `reaches the network` only in the sense the shipped mod
   does: git in your repos (possibly over ssh on another machine) and `hc`.
   Nothing else; it reads no files outside its folder itself.
