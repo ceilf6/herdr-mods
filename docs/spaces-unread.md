@@ -10,10 +10,12 @@ else is the shipped `spaces` and `menu` mods as they are.
 
 ## What you see
 
-- The sidebar list looks exactly like Herdr's Spaces list: a 31px "Spaces"
+- The sidebar list looks like Herdr's Spaces list: a 31px "Spaces"
   header with a "+" button, one 30px row per space (28px for a worktree row)
-  with an 18px colored avatar, the name, and dim git details at the right;
-  machine headers once more than this computer is known.
+  with an 18px colored avatar, the name, and dim git details at the right (or
+  the current folder's basename when the space is not in a git repo and its
+  name differs from that folder); machine headers once more than this computer
+  is known.
 - A marked space has a 7px round dot in the theme's `ansi1` (red) right after
   its name, 9px from it. In the collapsed rail (sidebar narrower than 160px)
   the dot is 6px and sits between the space's number and its status glyph.
@@ -54,6 +56,11 @@ else is the shipped `spaces` and `menu` mods as they are.
     render) and the new one is marked, its entry is removed with `setShared`;
   - in `row()`'s left `on_mouse_down`:
     `if (e.click_count === 2) run("space.rename", { id: w.id });`
+  - in `ordered()` and `row()`, when a space's resolved place is confirmed not
+    to be a git repo (`this.git[key] === null`), `folderTail()` renders the
+    live directory's basename in the same dim right-aligned style as `gitTail()`
+    unless it matches the space's name (case-insensitively, ignoring a leading
+    emoji).
 - `mods/spaces-unread-menu/main.js`: a copy of Herdr 0.1.18's shipped
   `mods/menu/main.js`, plus one item in the `"space"` case,
   `[marked ? "Mark as read" : "Mark as unread", "mark", { id }]`, and a
