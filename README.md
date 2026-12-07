@@ -8,7 +8,7 @@ them.
 | Mod | What it adds | Also published as |
 |---|---|---|
 | [`spaces-rename`](mods/spaces-rename) | double-click a space in the sidebar to rename it | [herdr-spaces-rename](https://github.com/ceilf6/herdr-spaces-rename) |
-| [`spaces-unread`](mods/spaces-unread) + [`spaces-unread-menu`](mods/spaces-unread-menu) | right-click a space to mark it unread: a red dot stays until you switch to it. Double-click rename included. | [herdr-spaces-unread](https://github.com/ceilf6/herdr-spaces-unread) |
+| [`spaces-unread`](mods/spaces-unread) + [`spaces-unread-menu`](mods/spaces-unread-menu) | right-click a space to mark it unread: a red dot stays until you switch to it. Double-click rename and non-git folder name tail included. | [herdr-spaces-unread](https://github.com/ceilf6/herdr-spaces-unread) |
 | [`tabs-quick-close`](mods/tabs-quick-close) | the x on a space's last tab closes the space without the "Close space?" dialog | [herdr-tabs-quick-close](https://github.com/ceilf6/herdr-tabs-quick-close) |
 | [`layouts/my-main.json`](layouts/my-main.json) | the layout on my machine: `spaces-unread` in the sidebar, `tabs-quick-close` at the top of the work area | — |
 

@@ -68,6 +68,14 @@ function spaceAvatar(name) {
   return EMOJI.exec(name)?.[0] ?? ([...name][0]?.toUpperCase() ?? "?");
 }
 
+function sameAsName(candidate, name) {
+  const fullName = name.toLowerCase();
+  const emoji = EMOJI.exec(name)?.[0];
+  const label = emoji ? name.slice(emoji.length).trim().toLowerCase() : fullName;
+  const text = candidate.toLowerCase();
+  return text === fullName || text === label;
+}
+
 // A space speaks up only when something in it needs you.
 export function glyph(status) {
   return status === "blocked" || status === "done" ? "●" : "·";
@@ -315,7 +323,11 @@ export default class Spaces extends View {
     const sp = spaces(), ps = panes();
     const ready = (w) => this.shown.has(w.id) || where(w, ps) in this.git || Date.now() - (this.born[w.id] ??= Date.now()) > 1500;
     for (const w of sp) if (!this.shown.has(w.id) && ready(w)) this.shown.add(w.id);
-    const list = sp.map((w, i) => ({ w, i, g: this.git[where(w, ps)] ?? null }));
+    const list = sp.map((w, i) => {
+      const cwd = place(w, ps);
+      const key = JSON.stringify([w.machine ?? null, cwd]);
+      return { w, i, cwd, g: key in this.git ? this.git[key] : undefined };
+    });
     const mains = new Set(list.filter((r) => r.g && !r.g.linked).map((r) => r.g.repo));
     const nested = (r) => r.g?.linked && mains.has(r.g.repo);
     const out = [];
@@ -439,15 +451,8 @@ export default class Spaces extends View {
   // and the name both start from their text's width and give way in proportion.
   gitTail(g, tree, name, t) {
     const raw = g.branch ?? "detached";
-    const fullName = name.toLowerCase();
-    const emoji = EMOJI.exec(name)?.[0];
-    const label = emoji ? name.slice(emoji.length).trim().toLowerCase() : fullName;
-    const same = (a) => {
-      const text = a.toLowerCase();
-      return text === fullName || text === label;
-    };
-    const branch = same(raw) || raw === "master" || raw === "main" ? "" : raw;
-    const repo = tree || same(g.name) ? "" : g.name;
+    const branch = sameAsName(raw, name) || raw === "master" || raw === "main" ? "" : raw;
+    const repo = tree || sameAsName(g.name, name) ? "" : g.name;
     const where = [repo, branch].filter(Boolean).join(" \u00b7 ");
     return h_flex()
       .flex_auto()
@@ -462,7 +467,23 @@ export default class Spaces extends View {
       .when(g.behind > 0, (el) => el.child(div().flex_none().text_color(t.ansi1).child(`\u2193${g.behind}`)));
   }
 
-  row({ w, i, g, tree }, t) {
+  // For non-git folders, show the live directory's basename unless the space name already matches it.
+  folderTail(cwd, name, t) {
+    const dir = cwd ? (cwd === "/" ? "/" : base(cwd)) : "";
+    const where = dir && !sameAsName(dir, name) ? dir : "";
+    if (!where) return div().flex_1();
+    return h_flex()
+      .flex_auto()
+      .min_w(SIDE_MIN)
+      .gap(5)
+      .justify_end()
+      .items_center()
+      .text_size(11.5)
+      .text_color(t.dim)
+      .child(div().min_w(0).truncate().child(where));
+  }
+
+  row({ w, i, cwd, g, tree }, t) {
     const on = w.active;
     const fromIndex = this.pressed === null ? -1 : spaces().findIndex(s => s.id === this.pressed);
     const colors = shared("space.colors") ?? {};
@@ -517,7 +538,7 @@ export default class Spaces extends View {
           .when(!tree, el => el.child(h_flex().size(18).flex_none().rounded(5).bg(fill).items_center().justify_center().text_size(10.5).font_bold().text_color("#ffffff").child(spaceAvatar(w.name))))
           .child(div().flex_initial().min_w(SIDE_MIN).truncate().text_color(t.foreground).child(w.name))
           .when(Boolean((shared("space.marks") ?? {})[w.id]), el => el.child(div().size(7).rounded(4).flex_none().bg(t.ansi1)))
-          .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1()),
+          .child(g ? this.gitTail(g, tree, w.name, t) : g === null ? this.folderTail(cwd, w.name, t) : div().flex_1()),
       );
   }
 
